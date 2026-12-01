@@ -33,7 +33,7 @@ jobs:
           gitleaks detect --source /repo --config /repo/.gitleaks.toml --redact -v"
       - name: ruff
         run: pipx run ruff check --select E9,F63,F7,F82 bin tests tools
-      - uses: nf-core/setup-nextflow@v2
+      - uses: nf-core/setup-nextflow@v3
         with:
           version: latest-everything
       - name: nextflow lint
@@ -61,7 +61,7 @@ jobs:
         nextflow: ["25.04.6", "25.10.2", "latest-everything"]
     steps:
       - uses: actions/checkout@v5
-      - uses: nf-core/setup-nextflow@v2
+      - uses: nf-core/setup-nextflow@v3
         with:
           version: ${{ matrix.nextflow }}
       - run: nextflow run . -profile test_stub -stub-run
@@ -91,7 +91,7 @@ jobs:
     needs: [pytest, stub]
     steps:
       - uses: actions/checkout@v5
-      - uses: nf-core/setup-nextflow@v2
+      - uses: nf-core/setup-nextflow@v3
         with:
           version: latest-everything
       - name: VCF input end to end (Docker), validation must report 0 errors
@@ -115,7 +115,7 @@ jobs:
     needs: [pytest, stub]
     steps:
       - uses: actions/checkout@v5
-      - uses: nf-core/setup-nextflow@v2
+      - uses: nf-core/setup-nextflow@v3
         with:
           version: latest-everything
       - name: Illumina path on the ERR1873531 subset (Docker)
@@ -134,7 +134,7 @@ jobs:
         with:
           miniforge-version: latest
           channels: conda-forge,bioconda
-      - uses: nf-core/setup-nextflow@v2
+      - uses: nf-core/setup-nextflow@v3
         with:
           version: latest-everything
       - name: VCF input end to end (conda)
